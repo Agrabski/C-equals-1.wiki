@@ -22,7 +22,7 @@ fn function(){} // correct
 [functionOnly()]
 class Type{} // error! invalid target
 ```
-Attributes are constructed the same way as types (`construct` special method). They also have several special methods used during compilation. These methods are discussed in [Attribute special functions](https://github.com/Agrabski/C-equals-1/wiki/_new#attribute-special-functions)
+Attributes are constructed the same way as types (`construct` special method). They also have several special methods used during compilation. These methods are discussed in [Attribute special functions](https://github.com/Agrabski/C-equals-1/wiki/Language-specifications#attribute-special-functions)
 
 # Compilation process
 # Intermediate representation
