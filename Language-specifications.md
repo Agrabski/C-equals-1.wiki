@@ -22,10 +22,12 @@ fn function(){} // correct
 [functionOnly()]
 class Type{} // error! invalid target
 ```
-Attributes are constructed the same way as types (`construct` special method). They also have several special methods used during compilation. These methods are discussed in [Attribute special functions](https://github.com/Agrabski/C-equals-1/wiki/Language-specifications#attribute-special-functions)
+Attributes are constructed the same way as types (`construct` special method). They also have several special methods used during compilation. These methods are discussed in [Attribute special functions](https://github.com/Agrabski/C-equals-1/wiki/Language-specifications#attribute-special-functions). 
 
 # Compilation process
+Parse code -> Build IR for attributes -> Collect function and type definitions -> Attach attributes -> Build IR for functions and types -> Execute special attribute functions -> Remove reflection and metaprogramming operations -> Save assembly IR -> (optional) convert to LLVM IR and compile to machine code
 # Intermediate representation
+C-=-1 code is handled by the compiler and distributed as an intermediate representation. During the _Execute special attribute functions_ step, it is exposed to user code as a modifiable data structure.
 # Attribute special functions
+Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
 ## attach
-## validate
