@@ -44,7 +44,7 @@ public interface IVariable
 {
 	public fn name() -> string;
 	public fn type() -> typeDescriptor&;
-	public fn attributes() -> attributeInstance[];
+	public fn attributes() -> IAttributeInstance&[];
 }
 ```
 ## IVariableDeclarationStatement
@@ -53,6 +53,15 @@ public interface IVariableDeclarationStatement : IStatement
 {
 	public fn variable() -> IVariable;
 	public fn initialValue() -> IExpression;
+}
+```
+## IIfStatement
+```
+public interface IIfStatement : IStatement
+{
+	public fn expression() -> IExpression&;
+	public fn ifBranch() -> IStatement&[];
+	public fn elseBranch() -> IStatement&[];
 }
 ```
 # Attribute special functions
