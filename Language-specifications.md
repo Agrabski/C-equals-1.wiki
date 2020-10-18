@@ -28,6 +28,33 @@ Attributes are constructed the same way as types (`construct` special method). T
 Parse code -> Build IR for attributes -> Collect function and type definitions -> Attach attributes -> Build IR for functions and types -> Execute special attribute functions -> Remove reflection and metaprogramming operations -> Save assembly IR -> (optional) convert to LLVM IR and compile to machine code
 # Intermediate representation
 C-=-1 code is handled by the compiler and distributed as an intermediate representation. During the _Execute special attribute functions_ step, it is exposed to user code as a modifiable data structure.
+## IStatement
+```
+public interface IStatement
+{
+	public fn pointerToSourceCode() -> pointerToSourceCode;
+	public fn parent() -> IStatement&;
+	public fn function() -> functionDescriptor&;
+}
+```
+Base interface for all statements. 
+## IVariable
+```
+public interface IVariable
+{
+	public fn name() -> string;
+	public fn type() -> typeDescriptor&;
+	public fn attributes() -> attributeInstance[];
+}
+```
+## IVariableDeclarationStatement
+```
+public interface IVariableDeclarationStatement : IStatement
+{
+	public fn variable() -> IVariable;
+	public fn initialValue() -> IExpression;
+}
+```
 # Attribute special functions
 Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
 ## attach
