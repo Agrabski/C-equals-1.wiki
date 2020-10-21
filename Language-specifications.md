@@ -71,6 +71,7 @@ public interface IFunctionCall : IStatement, IExpression
 	public fn parameters() -> IExpression&[];
 	public fn function() -> functionDescriptor&;
 }
+```
 # Metatypes
 ## functionDescriptor
 ```
