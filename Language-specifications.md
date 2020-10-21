@@ -64,6 +64,39 @@ public interface IIfStatement : IStatement
 	public fn elseBranch() -> IStatement&[];
 }
 ```
+## IFunctionCall
+```
+public interface IFunctionCall : IStatement, IExpression
+{
+	public fn parameters() -> IExpression&[];
+	public fn function() -> functionDescriptor&;
+}
+# Metatypes
+## functionDescriptor
+```
+public class functionDescriptor
+{
+	public fn name() -> string;
+	public fn returnType() -> typeDescriptor&;
+	public fn parameters() -> parameterDescriptor[];
+}
+```
+
+## typeDescriptor
+```
+public class typeDescriptor
+{
+	public fn variety() -> typeVariety;
+	public fn name() -> string;
+	public fn implementedInterfaces() -> typeDescriptor&[];
+	public fn fields() -> fieldDescriptor&[];
+	public fn functions() -> functionDescriptor&[]
+}
+```
+## typeVariety
+```
+public enum typeVariety {class, interface};
+```
 # Attribute special functions
 Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
 ## attach
