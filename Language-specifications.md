@@ -73,6 +73,22 @@ public interface IFunctionCall : IStatement, IExpression
 }
 ```
 # Metatypes
+## enumDescriptor
+```
+public class enumDescriptor
+{
+	public fn name() -> string;
+	public fn values() -> enumValueDescriptor&[];
+}
+```
+## enumValueDescriptor
+```
+public class enumValueDescriptor
+{
+	public name: string;
+	public value: usize;
+}
+```
 ## functionDescriptor
 ```
 public class functionDescriptor
