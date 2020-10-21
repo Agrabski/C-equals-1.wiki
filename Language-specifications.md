@@ -101,3 +101,8 @@ public enum typeVariety {class, interface};
 # Attribute special functions
 Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
 ## attach
+```
+fn attach(t: typeDescriptor);
+fn attach(f: functionDescriptor);
+```
+This function is executed after all type and function definitions have been collected and before their intermediate representations have been built. Parameters of object the attribute is attached to, that influence function overloading can only be changed during ``attach`` function execution
