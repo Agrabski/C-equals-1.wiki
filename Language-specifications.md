@@ -113,16 +113,16 @@ public class functionDescriptor
 ```
 public class typeDescriptor
 {
-	public fn variety() -> typeVariety;
+	public fn classifier() -> typeClassifier ;
 	public fn name() -> string;
 	public fn implementedInterfaces() -> typeDescriptor&[];
 	public fn fields() -> fieldDescriptor&[];
 	public fn functions() -> functionDescriptor&[]
 }
 ```
-## typeVariety
+## typeClassifier 
 ```
-public enum typeVariety {class, interface};
+public enum typeClassifier {class, interface};
 ```
 # Attribute special functions
 Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
