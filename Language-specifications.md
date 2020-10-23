@@ -9,7 +9,7 @@ In C-=-1 every element of the language except for namespaces is subject to acces
 ## Attribute
 `attributeDeclaration : (AccessSpecifier)? 'att' '<'attributeTarget+ '>' Identifier OpenBracket classContentSequence CloseBracket;`
 
-`attributeTarget: ('type' | 'variable' | 'function');`
+`attributeTarget: ('type' | 'variable' | 'function' | 'enum');`
 
 
 Attributes are similar to types in their definition, they may contain fields and methods. Attributes are marked with the `att` keyword, followed by a list of targets in triangle brackets (`<>`), separated by spaces. If a attribute targets an element, it can be attached to that element. For example:
@@ -33,8 +33,17 @@ C-=-1 code is handled by the compiler and distributed as an intermediate represe
 public interface IStatement
 {
 	public fn pointerToSourceCode() -> pointerToSourceCode;
-	public fn parent() -> IStatement&;
+	public fn parentStatement() -> IStatement&;
 	public fn function() -> functionDescriptor&;
+}
+```
+## IExpression
+```
+public interface IExpression
+{
+	public fn pointerToSourceCode() -> pointerToSourceCode;
+	public fn parentExpression() -> IStatement&;
+	public fn type() -> typeDescriptor&;
 }
 ```
 Base interface for all statements. 
@@ -70,6 +79,7 @@ public interface IFunctionCall : IStatement, IExpression
 {
 	public fn parameters() -> IExpression&[];
 	public fn function() -> functionDescriptor&;
+	public fn isInExpressionContext() -> bool;
 }
 ```
 # Metatypes
@@ -117,8 +127,41 @@ public enum typeVariety {class, interface};
 # Attribute special functions
 Attribute special functions are invoked during the compilation process to validate and generate extra code. They may only use types and functions from assemblies listed as dependencies and the order in which functions are invoked when multiple attributes are attached to an element is undefined. These functions operate on intermediate representation before metaprogramming operations have been inlined.
 ## attach
+Applicable targets: function, type, variable, enum.
 ```
-fn attach(t: typeDescriptor);
-fn attach(f: functionDescriptor);
+fn attach(t: typeDescriptor&);
+fn attach(f: functionDescriptor&);
+fn attach(v: variableDescriptor&);
+fn attach(e: enumDescriptor&);
 ```
 This function is executed after all type and function definitions have been collected and before their intermediate representations have been built. Parameters of object the attribute is attached to, that influence function overloading can only be changed during ``attach`` function execution
+## onCall
+Applicable targets: function
+```
+fn onCall(f: functionDescriptor&, call: IFunctionCall);
+```
+Called whenever a function that the attribute is attached to is invoked in the source code.
+Example:
+```
+public att<function> noDiscard
+{
+	public fn onCall(f: functionDescriptor&, call: IFunctionCall&, )
+	{
+		if (!call.isInExpressionContext())
+			raiseError(call.pointerToSource(), "Value of function marked no discard is not used", 32540);
+	}
+}
+
+fn someFunction() -> usize{}
+[noDiscard()]
+fn someNoDiscardFunction -> usize{}
+
+public fn main()
+{
+	someFunction(); // ok
+	let x = someFunction(); // ok
+	someNoDiscardFunction(); // error! message: 'Value of function marked no discard is not used" error code: 32540
+	let y = someNoDiscardFunction(); // ok
+	let z = 1 + someNoDiscardFunction(); // ok
+}
+```
