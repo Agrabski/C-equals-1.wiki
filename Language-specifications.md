@@ -80,6 +80,7 @@ public interface IFunctionCall : IStatement, IExpression
 	public fn parameters() -> IExpression&[];
 	public fn function() -> functionDescriptor&;
 	public fn isInExpressionContext() -> bool;
+	public fn isDynamicDispatch() -> bool
 }
 ```
 # Metatypes
