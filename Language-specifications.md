@@ -3,7 +3,10 @@ In C-=-1 every element of the language except for namespaces is subject to acces
 ## Assembly
 ## Namespace
 ## Type
-
+### Class
+### Interface
+Interfaces are Types that only contain function headers (with no bodies). Classes may implement an interface, which means that it must implement every method declared in the interface. Interfaces are declared with the `interface` keyword.
+Interfaces can only be accessed via references and cannot be directly created. A reference to object of type that implements an interface is implicitly convertible to a reference to the interface.
 ## Variable
 ## Function
 ## Attribute
@@ -139,14 +142,14 @@ This function is executed after all type and function definitions have been coll
 ## onCall
 Applicable targets: function
 ```
-fn onCall(f: functionDescriptor&, call: IFunctionCall);
+fn onCall(f: functionDescriptor&, call: IFunctionCall&);
 ```
 Called whenever a function that the attribute is attached to is invoked in the source code.
 Example:
 ```
 public att<function> noDiscard
 {
-	public fn onCall(f: functionDescriptor&, call: IFunctionCall&, )
+	public fn onCall(f: functionDescriptor&, call: IFunctionCall&)
 	{
 		if (!call.isInExpressionContext())
 			raiseError(call.pointerToSource(), "Value of function marked no discard is not used", 32540);
