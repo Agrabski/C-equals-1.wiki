@@ -138,7 +138,7 @@ fn attach(f: functionDescriptor&);
 fn attach(v: variableDescriptor&);
 fn attach(e: enumDescriptor&);
 ```
-This function is executed after all type and function definitions have been collected and before their intermediate representations have been built. Parameters of object the attribute is attached to, that influence function overloading can only be changed during ``attach`` function execution
+This function is executed after all type and function definitions have been collected and before their intermediate representations have been built. Parameters of object the attribute is attached to, that influence function overloading, can only be changed during ``attach`` function execution
 ## onCall
 Applicable targets: function
 ```
