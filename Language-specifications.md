@@ -31,26 +31,7 @@ Attributes are constructed the same way as types (`construct` special method). T
 Parse code -> Build IR for attributes -> Collect function and type definitions -> Attach attributes -> Build IR for functions and types -> Execute special attribute functions -> Remove reflection and metaprogramming operations -> Save assembly IR -> (optional) convert to LLVM IR and compile to machine code
 # Intermediate representation
 C-=-1 code is handled by the compiler and distributed as an intermediate representation. During the _Execute special attribute functions_ step, it is exposed to user code as a modifiable data structure.
-## IStatement
-```
-public interface IStatement
-{
-	public fn pointerToSourceCode() -> pointerToSourceCode;
-	public fn parentStatement() -> IStatement&;
-	public fn function() -> functionDescriptor&;
-}
-```
-## IExpression
-```
-public interface IExpression
-{
-	public fn pointerToSourceCode() -> pointerToSourceCode;
-	public fn parentExpression() -> IStatement&;
-	public fn type() -> typeDescriptor&;
-}
-```
-Base interface for all statements. 
-## IVariable
+### IVariable
 ```
 public interface IVariable
 {
@@ -59,7 +40,29 @@ public interface IVariable
 	public fn attributes() -> IAttributeInstance&[];
 }
 ```
-## IVariableDeclarationStatement
+## Expressions
+### IExpression
+```
+public interface IExpression
+{
+	public fn pointerToSourceCode() -> pointerToSourceCode;
+	public fn parentExpression() -> IStatement&;
+	public fn type() -> typeDescriptor&;
+}
+```
+
+## Statements
+### IStatement
+```
+public interface IStatement
+{
+	public fn pointerToSourceCode() -> pointerToSourceCode;
+	public fn parentStatement() -> IStatement&;
+	public fn function() -> functionDescriptor&;
+}
+```
+Base interface for all statements. 
+### IVariableDeclarationStatement
 ```
 public interface IVariableDeclarationStatement : IStatement
 {
@@ -67,7 +70,7 @@ public interface IVariableDeclarationStatement : IStatement
 	public fn initialValue() -> IExpression;
 }
 ```
-## IIfStatement
+### IIfStatement
 ```
 public interface IIfStatement : IStatement
 {
@@ -76,7 +79,7 @@ public interface IIfStatement : IStatement
 	public fn elseBranch() -> IStatement&[];
 }
 ```
-## IFunctionCall
+### IFunctionCall
 ```
 public interface IFunctionCall : IStatement, IExpression
 {
